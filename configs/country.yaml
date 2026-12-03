@@ -1,0 +1,7 @@
+# ASSUMPTION: India until the panel assigns another country
+target_country: India
+source_countries: [Japan, Czech, Norway, United_States, China_MotorBike, China_Drone]
+classes: [D00, D10, D20, D40]
+target_test_fraction: 0.3
+label_budgets: [0, 25, 50, 100]
+seed: 42

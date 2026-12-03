@@ -1,0 +1,15 @@
+data/
+models/
+__pycache__/
+*.pt
+runs/
+*.zip
+
+runs/
+*.zip
+
+weights/
+_kaggle_backup/
+*.pt
+*.zip
+outputs/results_v2_backup.csv

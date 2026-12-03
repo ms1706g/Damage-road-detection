@@ -1,0 +1,8 @@
+# ASSUMED values: replace with the panel's costs and budget
+currency: INR
+cost_per_damage: {D00: 5000, D10: 4000, D20: 20000, D40: 8000}
+severity_weight: {D00: 1, D10: 1, D20: 3, D40: 4}
+monthly_budget: 1000000
+frame_spacing_m: 20
+stretch_length_m: 100
+confidence_threshold: 0.2

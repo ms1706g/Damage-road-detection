@@ -1,0 +1,7 @@
+ultralytics==8.4.224
+pandas
+numpy
+matplotlib
+pyyaml
+pillow
+numpy
