@@ -179,4 +179,50 @@ Worst-first stays within the budget (0.92x).
 
 Per 1,000 INR of true cost the two plans are about equal (optimised 0.317,
 worst-first 0.332). Over budgets from 0.5x to 4x
-(`outputs/budget_sensitivity.csv`) worst-first is slightly ahead or equal
+(`outputs/budget_sensitivity.csv`)(`outputs/budget_sensitivity.csv`) worst-first is slightly ahead or equal at
+every budget (damage score per 1,000 INR of true cost, worst-first vs optimised:
+0.343 vs 0.317 at 0.5x, 0.332 vs 0.317 at 1x, 0.327 vs 0.322 at 2x, 0.312 vs
+0.311 at 4x). **We do not claim the optimiser is better.** It looks cheaper only
+because the detector misses damage.
+
+Chart: `outputs/stretch_chart.png` (predicted and true stretch score along the
+road, selected stretches in red). Plans: `outputs/repair_list_optimised.csv`,
+`outputs/repair_list_worst_first.csv`, `outputs/plan_comparison.csv`.
+
+### Task 4: monthly design
+
+See `docs/design.md`. It is a design, not a tested result: the test set has no
+real time dimension.
+
+## Assumptions and limitations
+
+- Panel did not assign a country or costs. India, the unit costs, severity
+  weights and the INR 1,000,000 budget in `configs/` are my assumptions.
+- Single run, seed 42. Differences of about 0.01 mAP (smart vs random,
+  pseudo-labels) are within run-to-run noise.
+- Random selection was run only at 100 labels, not at 25 and 50.
+- Recall is about 0.19 after 100 labels, so the plan underestimates true cost
+  (2.29x the budget for the optimised plan).
+- Stretch positions come from frame order, 20 m spacing and a flat-road
+  assumption. They are not surveyed positions.
+- Images where the model detects nothing (above confidence 0.05) get
+  uncertainty score 0 and are never selected for labelling. Diversity uses
+  colour only.
+- The baseline trained for 52 epochs within a 1.5 h limit.
+- Why thin cracks (D00, D10) fail is my reading and was not tested.
+
+## AI tools used
+
+Claude (Anthropic) helped with planning, code and the slides. See `AI_USAGE.md`.
+
+## Layout
+
+```
+configs/    country.yaml, costs.yaml (assumed values)
+docs/       design.md (Task 4)
+outputs/    results.csv, metrics_detail.csv, plan and stretch files, plots
+splits/     image lists for source_train, source_val, target_pool, target_test, selections
+src/        prepare_data.py, train_baseline.py, evaluate.py, select_images.py,
+            run_fewshot.py, finetune.py, finetune_pseudo.py, repair_plan.py,
+            planning.py, metrics.py, metrics_report.py, data_utils.py, run_all.py
+```
